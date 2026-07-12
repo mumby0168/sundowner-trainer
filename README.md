@@ -10,8 +10,9 @@ Sprint distances: **750m swim · 20km bike · 5km run**. Swim targets are given 
 - **10 weeks, 4 sessions each** — two swims, one bike, one run, becoming bricks in the back half. Every session dated to a real calendar day.
 - **Tap a drill** — each swim session links to a drill card explaining what it is, why it matters, and how to do it.
 - **Current week** auto-expands and today's session is highlighted.
+- **Weekly check-in** — after each week, a short fixed assessment (sessions completed, longest unbroken swim, swim comfort, bike/run feel) appears under that week's sessions, with deltas against the previous week so improvement is visible at a glance.
 
-No progress tracking or accounts — it's a reference you glance at, by design.
+No accounts or in-app tracking — it's a reference you glance at, by design. Check-in answers are committed to the repo once a week, keeping the app fully static.
 
 ## Background
 
@@ -46,6 +47,7 @@ Everything lives in `src/data/plan.ts`:
 
 - `PLAN` — the ten weeks and their sessions.
 - `DRILLS` — the drill library, referenced by key from swim sessions.
+- `ASSESSMENTS` — the weekly check-ins, keyed by week number. Add an entry once a week is done and the check-in card appears under that week.
 - Race constants (`RACE_DATE`, `POOL`, etc.) at the top.
 
 Change a session's `detail` array, swap a `drill` key, or adjust dates and everything updates.

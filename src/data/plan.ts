@@ -95,6 +95,46 @@ export const DRILLS: Record<string, Drill> = {
   },
 };
 
+// Weekly check-ins: the same four questions after every week, so improvement
+// is directly comparable. Answers get committed here once a week is done —
+// the app stays a static reference, no accounts or tracking.
+export interface Assessment {
+  /** Sessions completed out of 4. */
+  completed: number;
+  /** Longest unbroken swim, in 25m lengths (race = 30). */
+  longestSwim: number;
+  /** 1 gasping · 2 working hard · 3 mostly calm · 4 comfortable */
+  swimComfort: 1 | 2 | 3 | 4;
+  /** One-line feel for the bike and run. */
+  bikeRun: string;
+  /** What actually happened, in your words. */
+  notes: string[];
+  /** One thing to carry into next week. */
+  focus?: string;
+}
+
+export const SWIM_COMFORT = [
+  "Gasping",
+  "Working hard",
+  "Mostly calm",
+  "Comfortable",
+] as const;
+
+export const ASSESSMENTS: Record<number, Assessment> = {
+  1: {
+    completed: 4,
+    longestSwim: 2,
+    swimComfort: 2,
+    bikeRun: "Bike mostly fine. Run fine — even used it to practise the long swim exhale.",
+    notes: [
+      "All four sessions done, but the two swims ran back-to-back (Mon/Tue) rather than spread across the week.",
+      "Breathing rhythm was the hard part: exhaling for long periods felt unusual, and exhaling through the nose is limited by hayfever and a lifelong swollen nasal passage.",
+    ],
+    focus:
+      "Exhale steadily through the mouth — a mouth-only exhale is completely fine and sidesteps the blocked nose. And spread the two swims apart so technique settles between them.",
+  },
+};
+
 const warmup = "Warm up: 4 lengths easy, mixing crawl and breaststroke.";
 
 export const PLAN: Week[] = [

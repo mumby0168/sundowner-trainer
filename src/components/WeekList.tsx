@@ -3,6 +3,7 @@ import * as Tabs from "@radix-ui/react-tabs";
 import { PLAN, type Week } from "../data/plan";
 import { DISCIPLINE, sessionDate, fmtDate, daysBetween } from "../lib/helpers";
 import { DrillDialog } from "./DrillDialog";
+import { WeekCheckIn } from "./WeekCheckIn";
 
 type WeekStatus = "past" | "current" | "future";
 
@@ -208,6 +209,11 @@ export function WeekList({ today }: { today: Date }) {
                   <DayCard key={day.day} week={week} day={day} today={today} />
                 ))}
               </div>
+
+              <WeekCheckIn
+                weekNumber={week.number}
+                isUpcoming={status === "future"}
+              />
             </Tabs.Content>
           );
         })}
